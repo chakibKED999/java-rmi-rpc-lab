@@ -1,0 +1,18 @@
+# TP4 - Exercice 3 : Hello World distribué (Java RMI + Applet)
+
+## 1. Compiler (depuis TP4/Exercice3)
+mkdir bin -Force | Out-Null
+javac -encoding UTF-8 -d bin *.java
+
+## 2. Terminal 1 - Démarrer rmiregistry (dans bin) puis lancer HelloServer
+cd bin
+start rmiregistry
+cd ..
+java -cp bin HelloServer
+
+## 3. Terminal 2 - Lancer l'applet client
+# Avec fenêtre graphique (Applet intégrée dans une Frame pour Java 21) :
+java -cp bin HelloClient
+
+# Ou en mode console uniquement :
+java -cp bin HelloClient --console

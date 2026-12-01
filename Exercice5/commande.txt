@@ -1,0 +1,20 @@
+# TP4 - Exercice 5 : Système de chat via Java RMI
+
+## 1. Compiler (depuis TP4/Exercice5)
+mkdir bin -Force | Out-Null
+javac -encoding UTF-8 -d bin *.java
+
+## 2. Terminal 1 - Démarrer rmiregistry (dans bin) puis lancer ChatServer
+cd bin
+start rmiregistry
+cd ..
+java -cp bin ChatServer
+
+## 3. Terminaux 2 et 3 - Lancer plusieurs clients de chat
+# Mode graphique Swing (fenêtre de discussion) :
+java -cp bin ChatClient Alice
+java -cp bin ChatClient Bob
+
+# Ou en mode console (--cli) :
+java -cp bin ChatClient --cli Alice
+java -cp bin ChatClient --cli Bob

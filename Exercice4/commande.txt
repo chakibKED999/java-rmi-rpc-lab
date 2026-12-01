@@ -1,0 +1,20 @@
+# TP4 - Exercice 4 : Enregistreur d'événements distribué (Java RMI)
+
+## 1. Compiler (depuis TP4/Exercice4)
+mkdir bin -Force | Out-Null
+javac -encoding UTF-8 -d bin *.java
+
+## 2. Terminal 1 - Démarrer rmiregistry (dans bin) puis lancer EventLoggerServer
+cd bin
+start rmiregistry
+cd ..
+java -cp bin EventLoggerServer
+
+## 3. Terminal 2 - Lancer l'applet client
+# Mode graphique (fenêtre Applet sous Java 21) :
+java -cp bin EventLoggerApplet
+
+# Ou mode ligne de commande rapide :
+java -cp bin EventLoggerApplet --add "Connexion utilisateur Alice"
+java -cp bin EventLoggerApplet --add "Sauvegarde base effectuée"
+java -cp bin EventLoggerApplet --list

@@ -1,0 +1,10 @@
+# Compiled Java bytecode
+*.class
+bin/
+
+# OS / IDE clutter
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.iml

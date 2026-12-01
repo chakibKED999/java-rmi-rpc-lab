@@ -1,0 +1,24 @@
+# TP4 - Exercice 2 : Opérations arithmétiques via Java RMI
+
+## 1. Compiler (depuis TP4/Exercice2)
+mkdir bin -Force | Out-Null
+javac -encoding UTF-8 -d bin *.java
+
+# Remarque : sous Java 15+ (ex. Java 21), "rmic Impl" est supprimé car les stubs sont générés dynamiquement.
+# (Sous d'anciens JDK < 15 : rmic -d bin Impl)
+
+## 2. Terminal 1 - Démarrer rmiregistry (dans bin) puis lancer le serveur
+cd bin
+start rmiregistry
+cd ..
+java -cp bin Serveur
+
+## 3. Terminal 2 - Lancer le client
+# Mode interactif (menu 1..4) :
+java -cp bin Client
+
+# Ou directement en ligne de commande : <operation: 1=somme, 2=diff, 3=prod, 4=div> <a> <b>
+java -cp bin Client 1 12 4
+java -cp bin Client 2 12 4
+java -cp bin Client 3 12 4
+java -cp bin Client 4 12 4

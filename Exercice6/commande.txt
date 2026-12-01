@@ -1,0 +1,18 @@
+# TP4 - Exercice 6 : Tableau blanc distribué via Java RMI
+
+## 1. Compiler (depuis TP4/Exercice6)
+mkdir bin -Force | Out-Null
+javac -encoding UTF-8 -d bin *.java
+
+## 2. Terminal 1 - Démarrer rmiregistry (dans bin) puis lancer TableauServer
+cd bin
+start rmiregistry
+cd ..
+java -cp bin TableauServer
+
+## 3. Terminaux 2 et 3 - Lancer plusieurs clients tableau blanc simultanément
+java -cp bin TableauClient Alice
+java -cp bin TableauClient Bob
+
+# Ou test rapide en ligne de commande (sans interface graphique) :
+java -cp bin TableauClient --test
